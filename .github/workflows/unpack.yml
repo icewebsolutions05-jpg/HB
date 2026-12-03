@@ -1,0 +1,45 @@
+name: Unpack update zip
+
+# Drop a .zip into the updates/ folder and push. Every file inside is copied over the repo:
+# changed files are replaced, new files are added, nothing else is deleted.
+# The zip is removed afterwards so it doesn't pile up.
+on:
+  push:
+    branches: [main]
+    paths: ['updates/*.zip']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack zips over the repo
+        run: |
+          shopt -s nullglob
+          zips=(updates/*.zip)
+          if [ ${#zips[@]} -eq 0 ]; then echo "No zips in updates/"; exit 0; fi
+          for z in "${zips[@]}"; do
+            tmp=$(mktemp -d)
+            unzip -q -o "$z" -d "$tmp"
+            rm -rf "$tmp/__MACOSX"
+            # If the zip holds a single top-level folder (like HB-main/), unpack from inside it
+            entries=("$tmp"/*)
+            if [ ${#entries[@]} -eq 1 ] && [ -d "${entries[0]}" ]; then src="${entries[0]}"; else src="$tmp"; fi
+            rsync -a --exclude='.git/' --exclude='.github/' --exclude='updates/' "$src"/ ./
+            git rm -q -f "$z"
+          done
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && { echo "Nothing changed"; exit 0; }
+          git commit -m "Unpack update zip [skip ci]"
+          git push
+          
