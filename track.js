@@ -32,13 +32,13 @@ window.HB.track = function(root){
     var x = c.getContext('2d'); x.scale(S, S);
     var sans = 'system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif', serif = 'Georgia,"Times New Roman",serif';
     x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
-    x.fillStyle = '#1F6F3A'; x.fillRect(0, 0, W, 130);
+    x.fillStyle = '#AB2E2E'; x.fillRect(0, 0, W, 130);
     x.fillStyle = '#fff'; x.font = '700 32px ' + serif; x.fillText('The HB Restaurant & Lounge', P, 62);
     x.font = '400 19px ' + sans; x.fillText(kind === 'res' ? 'Reservation details' : 'Order details', P, 100);
     x.fillStyle = '#555'; x.font = '400 17px ' + sans; x.fillText(TXT[kind].lbl, P, 178);
-    x.fillStyle = '#1F6F3A'; x.font = '700 46px ' + serif; x.fillText(id, P, 228);
+    x.fillStyle = '#AB2E2E'; x.font = '700 46px ' + serif; x.fillText(id, P, 228);
     x.font = '700 16px ' + sans; var tw = x.measureText(rec.status).width + 32, cx = W - P - tw;
-    x.fillStyle = '#1F6F3A'; x.beginPath();
+    x.fillStyle = '#AB2E2E'; x.beginPath();
     if(x.roundRect) x.roundRect(cx, 196, tw, 34, 17); else x.rect(cx, 196, tw, 34);
     x.fill(); x.fillStyle = '#fff'; x.fillText(rec.status, cx + 16, 219);
     rec.rows.forEach(function(r, i){

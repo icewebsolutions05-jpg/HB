@@ -15,8 +15,8 @@ try{ var t = performance.getEntriesByType('navigation')[0]; if(document.referrer
 :root{
   --bg:            #ffffff;
   --text:          #111111;
-  --brand:         #1F6F3A;   /* emerald */
-  --brand-bright:  #2ECC71;   /* hover / highlights */
+  --brand:         #AB2E2E;   /* emerald */
+  --brand-bright:  #E19924;   /* hover / highlights */
   --brand-text:    #ffffff;   /* text on brand colour */
   --btn-bg:        #0a0a0a;
   --btn-text:      #ffffff;
@@ -149,14 +149,14 @@ a:focus-visible{outline:3px solid var(--brand-bright);outline-offset:2px}
 .no-intro .mh__title{animation-delay:.35s}
 .mh__brand .hb-logo{width:var(--lw);flex:0 0 auto}
 .mh__motto p{
-  margin:0;padding:0 0 0 10px;border-left:4px solid #0a0a0a;
-  font:900 var(--mf)/1.1 var(--font-motto);font-synthesis:none;letter-spacing:.01em;color:#0a0a0a;text-align:left;
+  margin:0;padding:0 0 0 10px;border-left:4px solid var(--text);
+  font:900 var(--mf)/1.1 var(--font-motto);font-synthesis:none;letter-spacing:.01em;color:var(--text);text-align:left;
 }
 .mh__motto .m1{display:block;color:var(--brand);text-transform:uppercase;letter-spacing:.03em}
 .mh__motto .m2{display:block}
 .mh__title{margin-top:18px;padding:0 4px;animation:mhIn .8s ease 3s 1 both}
 .mh__title h1{margin:0 0 6px;font-family:var(--font-head);font-size:clamp(32px,9vw,44px);line-height:1.1;color:var(--brand)}
-.mh__title p{margin:0;color:#555;font-size:16px}
+.mh__title p{margin:0;color:var(--muted);font-size:16px}
 @keyframes mhIn{from{opacity:0}to{opacity:1}}
 @media (min-width:600px){ .mh{--logo-w:260px} }
 @media (min-width:900px){
@@ -178,7 +178,7 @@ a:focus-visible{outline:3px solid var(--brand-bright);outline-offset:2px}
 .menu{min-height:0;border-bottom:0;max-width:1296px;margin:0 auto;padding:20px 16px 56px}
 .menu__grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:20px}
 .dish{
-  display:flex;flex-direction:column;overflow:hidden;border-radius:18px;background:#fff;
+  display:flex;flex-direction:column;overflow:hidden;border-radius:18px;background:var(--surface);
   box-shadow:0 6px 22px rgba(0,0,0,.1);
   opacity:0;transform:translateY(24px);
   transition:opacity .6s ease,transform .7s cubic-bezier(.22,1,.36,1);
@@ -186,12 +186,12 @@ a:focus-visible{outline:3px solid var(--brand-bright);outline-offset:2px}
 .dish.is-in{opacity:1;transform:none}
 .dish__img{
   position:relative;aspect-ratio:4/3;overflow:hidden;
-  background:linear-gradient(160deg,#f6f9f6 0%,#dcecdf 55%,#b7d8c1 100%);   /* shows until menu1.jpg ... menu12.jpg exist */
+  background:linear-gradient(160deg,var(--tint-1) 0%,var(--tint-2) 55%,var(--tint-3) 100%);   /* shows until menu1.jpg ... menu12.jpg exist */
 }
 .dish__img img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
 .dish__body{padding:16px 18px 20px}
-.dish h3{margin:0 0 6px;font-family:var(--font-head);font-size:21px;line-height:1.2;color:#111}
-.dish p{margin:0;color:#555;font-size:15px;line-height:1.5}
+.dish h3{margin:0 0 6px;font-family:var(--font-head);font-size:21px;line-height:1.2;color:var(--text)}
+.dish p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
 @media (min-width:900px){
   .menu{padding:24px 48px 72px}
   .menu__grid{grid-template-columns:repeat(3,1fr);gap:28px}
@@ -227,6 +227,8 @@ a:focus-visible{outline:3px solid var(--brand-bright);outline-offset:2px}
 }
 @media (prefers-reduced-motion:reduce){ .footer a{transition:none} }
 </style>
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js"></script>
 </head>
 <body>
 

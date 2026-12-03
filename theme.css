@@ -1,0 +1,32 @@
+/* Nabbi's Kitchen palette, taken from the logo: maroon ring, gold utensils, cream lettering, deep brown. */
+:root{
+  --bg:#FDF7E5; --surface:#ffffff; --text:#1F0F0E; --muted:#6b5551; --muted-2:#a58e86;
+  --brand:#AB2E2E; --brand-bright:#E19924; --brand-text:#FDF7E5;
+  --btn-bg:#1F0F0E; --btn-text:#FDF7E5; --btn-hover:#000;
+  --on-gold:#1F0F0E; --on-light:#1F0F0E;
+  --tint-1:#FDF7E5; --tint-2:#F9E6B8; --tint-3:#F6C65C; --tint-soft:#FFF3D6;
+  --line:#EADFC8; --line-strong:#E3CFA4;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#1F0F0E; --surface:#2B1816; --text:#FDF7E5; --muted:#CDB4A6; --muted-2:#8F766C;
+  --brand:#AB2E2E; --brand-bright:#FDBD43; --brand-text:#FDF7E5;
+  --btn-bg:#3A1A18; --btn-text:#FDF7E5; --btn-hover:#4a2220;
+  --tint-1:#2B1816; --tint-2:#3A1F1B; --tint-3:#5A2A22; --tint-soft:#2F1A17;
+  --line:#4A2B27; --line-strong:#6A3A33;
+}
+body{transition:background-color .3s ease,color .3s ease}
+input,select,textarea{color:var(--text);background-color:var(--surface)}
+
+/* sun / moon toggle */
+.theme-toggle{position:relative;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:transparent;color:inherit;cursor:pointer;display:block;flex:0 0 auto;-webkit-tap-highlight-color:transparent}
+.theme-toggle:hover{background:rgba(253,247,229,.16)}
+.theme-toggle:focus-visible{outline:3px solid var(--brand-bright);outline-offset:2px}
+.theme-toggle svg{position:absolute;inset:7px;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .55s cubic-bezier(.65,0,.25,1),opacity .35s ease}
+.theme-toggle .moon{opacity:0;transform:rotate(-90deg) scale(.3)}
+:root[data-theme="dark"] .theme-toggle .sun{opacity:0;transform:rotate(90deg) scale(.3)}
+:root[data-theme="dark"] .theme-toggle .moon{opacity:1;transform:none}
+.nav li.theme-li{display:flex;align-items:center}
+.nav .theme-toggle--float{position:absolute;right:10px;top:50%;margin-top:-17px}
+@media (max-width:600px){.theme-toggle{width:28px;height:28px}.theme-toggle svg{inset:5px;width:18px;height:18px}.nav .theme-toggle--float{margin-top:-14px;right:8px}}
+@media (prefers-reduced-motion:reduce){.theme-toggle svg,body{transition:none}}
