@@ -30,3 +30,9 @@ input,select,textarea{color:var(--text);background-color:var(--surface)}
 .nav .theme-toggle--float{position:absolute;right:10px;top:50%;margin-top:-17px}
 @media (max-width:600px){.theme-toggle{width:28px;height:28px}.theme-toggle svg{inset:5px;width:18px;height:18px}.nav .theme-toggle--float{margin-top:-14px;right:8px}}
 @media (prefers-reduced-motion:reduce){.theme-toggle svg,body{transition:none}}
+
+/* logo: light version on cream, dark version in dark mode */
+.logo-dark{display:none!important}
+:root[data-theme="dark"] .logo-light{display:none!important}
+:root[data-theme="dark"] .logo-dark{display:block!important}
+.hero .hb-logo{filter:drop-shadow(0 4px 14px rgba(0,0,0,.35))}
