@@ -10,7 +10,31 @@
     function sync(){var dk=d.getAttribute('data-theme')==='dark';b.setAttribute('aria-label',dk?'Switch to light mode':'Switch to dark mode');b.setAttribute('aria-pressed',dk)}
     b.addEventListener('click',function(){var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem(K,n)}catch(e){}sync()});
     sync();
-    if(host){var li=document.createElement('li');li.className='theme-li';li.appendChild(b);host.appendChild(li)}
-    else{var h=document.querySelector('.nav__inner');if(h){b.classList.add('theme-toggle--float');h.appendChild(b)}}
+    var h=document.querySelector('.nav__inner');
+    if(host&&h){
+      /* wrap the links so the arrow hints can sit over them, and keep the theme toggle fixed at the end (it doesn't scroll) */
+      var wrap=document.createElement('div');wrap.className='nav__links';
+      host.parentNode.insertBefore(wrap,host);wrap.appendChild(host);
+      var ch='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="';
+      var L=document.createElement('button'),R=document.createElement('button');
+      L.type=R.type='button';L.tabIndex=R.tabIndex=-1;
+      L.className='nav__hint nav__hint--l';R.className='nav__hint nav__hint--r';
+      L.setAttribute('aria-label','Scroll links left');R.setAttribute('aria-label','Scroll links right');
+      L.innerHTML=ch+'M15 18l-6-6 6-6"/></svg>';R.innerHTML=ch+'M9 18l6-6-6-6"/></svg>';
+      wrap.appendChild(L);wrap.appendChild(R);
+      h.appendChild(b);
+      function upd(){var max=host.scrollWidth-host.clientWidth;L.classList.toggle('show',host.scrollLeft>4);R.classList.toggle('show',max>4&&host.scrollLeft<max-4)}
+      host.addEventListener('scroll',upd,{passive:true});
+      window.addEventListener('resize',upd);
+      if(window.ResizeObserver)new ResizeObserver(upd).observe(host);
+      var inner=document.querySelector('.nav__inner');
+      if(inner)inner.addEventListener('animationend',upd);
+      L.addEventListener('click',function(){host.scrollBy({left:-host.clientWidth*.6,behavior:'smooth'})});
+      R.addEventListener('click',function(){host.scrollBy({left:host.clientWidth*.6,behavior:'smooth'})});
+      /* keep the current page's link in view */
+      var cur=host.querySelector('a[aria-current="page"]');
+      if(cur){var c=cur.getBoundingClientRect(),r=host.getBoundingClientRect();if(c.right>r.right||c.left<r.left)host.scrollLeft+=c.left-r.left-20}
+      upd();
+    }else if(h){b.classList.add('theme-toggle--float');h.appendChild(b)}
   });
 })();

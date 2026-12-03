@@ -352,14 +352,18 @@ a:focus-visible{outline:3px solid var(--brand-bright);outline-offset:2px}
 <!-- ================= NAVBAR ================= -->
 <nav class="nav" aria-label="Main">
   <div class="nav__inner">
-  <span class="nav__pill" aria-hidden="true"></span>
   <ul>
+    <li class="nav__pill" aria-hidden="true"></li>
     <li><a href="index.html">Home</a></li>
     <li><a href="menu.html">Menu</a></li>
     <li><a href="reservations.html">Reservations</a></li>
     <li><a href="order.html" class="nav__cta" aria-current="page">Order</a></li>
     <li><a href="customer-care.html">Customer Care</a></li>
     <li><a href="track.html">Track</a></li>
+    <li><a href="index.html#review">Review</a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+    <li><a href="index.html#events">Events</a></li>
   </ul>
   </div>
 </nav>
@@ -497,11 +501,11 @@ a:focus-visible{outline:3px solid var(--brand-bright);outline-offset:2px}
   function placePill(instant){
     var a = document.querySelector('.nav a[aria-current="page"]');
     if(!pill || !a) return;
-    var r = a.getBoundingClientRect(), b = pill.parentNode.getBoundingClientRect();
+    var r = a.getBoundingClientRect(), b = pill.parentNode.getBoundingClientRect(), sl = pill.parentNode.scrollLeft || 0;
     if(instant) pill.style.transition = 'none';
     pill.style.width  = r.width + 'px';
     pill.style.height = r.height + 'px';
-    pill.style.transform = 'translate(' + (r.left - b.left) + 'px,' + (r.top - b.top) + 'px)';
+    pill.style.transform = 'translate(' + (r.left - b.left + sl) + 'px,' + (r.top - b.top) + 'px)';
     if(instant){ void pill.offsetWidth; pill.style.transition = ''; }
     pill.classList.add('on');
   }

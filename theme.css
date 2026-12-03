@@ -26,7 +26,6 @@ input,select,textarea{color:var(--text);background-color:var(--surface)}
 .theme-toggle .moon{opacity:0;transform:rotate(-90deg) scale(.3)}
 :root[data-theme="dark"] .theme-toggle .sun{opacity:0;transform:rotate(90deg) scale(.3)}
 :root[data-theme="dark"] .theme-toggle .moon{opacity:1;transform:none}
-.nav li.theme-li{display:flex;align-items:center}
 .nav .theme-toggle--float{position:absolute;right:10px;top:50%;margin-top:-17px}
 @media (max-width:600px){.theme-toggle{width:28px;height:28px}.theme-toggle svg{inset:5px;width:18px;height:18px}.nav .theme-toggle--float{margin-top:-14px;right:8px}}
 @media (prefers-reduced-motion:reduce){.theme-toggle svg,body{transition:none}}
@@ -36,3 +35,35 @@ input,select,textarea{color:var(--text);background-color:var(--surface)}
 :root[data-theme="dark"] .logo-light{display:none!important}
 :root[data-theme="dark"] .logo-dark{display:block!important}
 .hero .hb-logo{filter:drop-shadow(0 4px 14px rgba(0,0,0,.35))}
+
+/* ---- scrollable navbar: the bar keeps its original length; extra links scroll, with arrow hints ---- */
+.nav__inner{display:flex;align-items:center}
+.nav__links{position:relative;flex:1 1 auto;min-width:0;height:100%;display:flex}
+.nav ul{flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+.nav__inner>.theme-toggle{flex:none;margin:0 8px 0 2px}
+.nav__hint{
+  position:absolute;top:0;bottom:0;width:34px;border:0;padding:0;z-index:2;
+  display:grid;place-items:center;color:inherit;cursor:pointer;
+  opacity:0;pointer-events:none;transition:opacity .3s ease;-webkit-tap-highlight-color:transparent;
+}
+.nav__hint.show{opacity:1;pointer-events:auto}
+.nav__hint--l{left:0;border-radius:var(--nav-end-r) 0 0 var(--nav-end-r);background:linear-gradient(to left,transparent,var(--brand) 55%)}
+.nav__hint--r{right:0;background:linear-gradient(to right,transparent,var(--brand) 55%)}
+.nav__hint svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.nav__hint--r svg{animation:navNudgeR 1.4s ease-in-out infinite}
+.nav__hint--l svg{animation:navNudgeL 1.4s ease-in-out infinite}
+@keyframes navNudgeR{0%,100%{transform:translateX(-2px)}50%{transform:translateX(3px)}}
+@keyframes navNudgeL{0%,100%{transform:translateX(2px)}50%{transform:translateX(-3px)}}
+@media (prefers-reduced-motion:reduce){.nav__hint svg{animation:none}.nav__hint{transition:none}}
+/* phones: with ten links the old squeeze-to-fit sizes are too small, so use a readable size and let it scroll */
+@media (max-width:449px){
+  .nav a{font-size:12px;padding:8px 9px}
+  .nav a.nav__cta{padding:8px 11px}
+}
+/* desktop: same bar length as before (713px); anything beyond scrolls */
+@media (min-width:900px){
+  .nav{max-width:min(713px,calc(100% - 32px))}
+  .nav__links{flex:0 1 auto}
+  .nav ul{flex:0 1 auto;overflow-x:auto;justify-content:flex-start}
+  .nav__hint--l{border-radius:var(--nav-end-r) 0 0 var(--nav-end-r)}
+}
